@@ -6,13 +6,14 @@ import { revalidatePath } from "next/cache";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import { ESTADOS, type EstadoSolicitud } from "@/lib/types";
 import BotonEnviar from "@/components/BotonEnviar";
+import BannerPagina from "@/components/BannerPagina";
 import { calcularTotal, crearPreferencia, pagosConfigurados } from "@/lib/mercadopago";
 
 const colores: Record<EstadoSolicitud, string> = {
-  pendiente: "bg-maiz/30 text-tierra",
-  aceptada: "bg-blue-100 text-blue-800",
-  rechazada: "bg-red-100 text-red-700",
-  entregada: "bg-surco-claro text-surco",
+  pendiente: "bg-[#fff0d6] text-[#b0680b]",
+  aceptada: "bg-[#e1ecfb] text-[#2563b8]",
+  rechazada: "bg-[#fde4e1] text-[#c0352b]",
+  entregada: "bg-[#dcf3e4] text-[#17824a]",
 };
 
 // Avisos al regresar de Mercado Pago (/solicitudes?pago=...)
@@ -103,14 +104,17 @@ export default async function Solicitudes({ searchParams }: Props) {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold text-tierra">{esProductor ? "Solicitudes recibidas" : "Mis solicitudes"}</h1>
+      <BannerPagina
+        titulo={esProductor ? "Solicitudes recibidas" : "Mis solicitudes"}
+        subtitulo={esProductor ? "Acepta, rechaza o marca como entregados los pedidos." : "Sigue tus pedidos y paga cuando el productor los acepte."}
+      />
       {pago && avisosPago[pago] && (
         <p role="status" className={`rounded-xl px-4 py-3 text-sm ${avisosPago[pago].clase}`}>
           {avisosPago[pago].texto}
         </p>
       )}
       {!solicitudes?.length && (
-        <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center text-stone-500">
+        <div className="rounded-[18px] border-[1.5px] border-dashed border-[#cbd9cd] bg-white/70 p-10 text-center text-stone-500">
           <p className="text-4xl">📋</p>
           <p className="mt-2">Aún no hay solicitudes.</p>
         </div>
@@ -118,25 +122,25 @@ export default async function Solicitudes({ searchParams }: Props) {
 
       <ul className="space-y-3">
         {solicitudes?.map((s) => (
-          <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200">
+          <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-[18px] border border-linea bg-white p-4 shadow-tarjeta transition hover:shadow-tarjeta-alta">
             <div className="min-w-0 flex-1">
               <p className="font-semibold">
                 {s.cantidad} {s.productos?.unidad} de {s.productos?.nombre}
               </p>
               {esProductor && <p className="text-sm">Comprador: {s.comprador?.nombre} {s.comprador?.telefono && `· ${s.comprador.telefono}`}</p>}
-              {s.mensaje && <p className="mt-1 text-sm italic text-stone-500">“{s.mensaje}”</p>}
+              {s.mensaje && <p className="mt-2 rounded-xl bg-[#f2f7f1] px-3 py-2 text-sm italic text-stone-600">“{s.mensaje}”</p>}
               {s.productos?.precio != null && (
                 <p className="mt-1 text-sm text-stone-600">
                   Total: <strong>${calcularTotal(s.productos.precio, s.cantidad).toFixed(2)} MXN</strong>
                 </p>
               )}
             </div>
-            <span className={`rounded-full px-3 py-0.5 text-sm font-medium capitalize ${colores[s.estado as EstadoSolicitud]}`}>{s.estado}</span>
+            <span className={`rounded-full px-3 py-1 text-sm font-extrabold capitalize ${colores[s.estado as EstadoSolicitud]}`}>{s.estado}</span>
             <EtiquetaPago estado={s.pago_estado} />
             {!esProductor && s.estado === "aceptada" && s.pago_estado !== "approved" && puedeCobrar && (
               <form action={pagar}>
                 <input type="hidden" name="id" value={s.id} />
-                <BotonEnviar textoCargando="Abriendo Mercado Pago…" className="!bg-[#009ee3] px-4 text-sm hover:!bg-[#0087c2]">
+                <BotonEnviar textoCargando="Abriendo Mercado Pago…" className="!bg-[#009ee3] !bg-none px-4 text-sm !shadow-[0_6px_16px_rgb(0_158_227/0.3)] hover:!bg-[#0087c2]">
                   💳 Pagar con Mercado Pago
                 </BotonEnviar>
               </form>

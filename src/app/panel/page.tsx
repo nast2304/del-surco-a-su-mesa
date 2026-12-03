@@ -49,7 +49,7 @@ export default async function MisProductos({ searchParams }: Props) {
         <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center">
           <p className="text-4xl">🌱</p>
           <p className="mt-2 text-stone-600">Todavía no has publicado productos.</p>
-          <Link href="/panel/nuevo" className="mt-4 inline-block rounded-lg bg-surco px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro">
+          <Link href="/panel/nuevo" className="boton-verde mt-4 inline-block rounded-xl px-5 py-2.5 font-extrabold">
             Agregar mi primer producto
           </Link>
         </div>
@@ -58,7 +58,7 @@ export default async function MisProductos({ searchParams }: Props) {
           {productos.map((p) => (
             <li
               key={p.id}
-              className={`flex flex-wrap items-center gap-3 rounded-2xl p-3 shadow-sm ring-1 ring-stone-200 ${
+              className={`flex flex-wrap items-center gap-3 rounded-2xl p-3 border border-linea shadow-tarjeta ${
                 p.activo ? "bg-white" : "bg-stone-100 text-stone-500"
               }`}
             >
@@ -92,7 +92,7 @@ export default async function MisProductos({ searchParams }: Props) {
                   <input type="hidden" name="id" value={p.id} />
                   <input type="hidden" name="activo" value={String(!p.activo)} />
                   {p.activo ? (
-                    <BotonEnviar textoCargando="Quitando…" className="!bg-white px-3 !py-1 text-sm !text-red-600 ring-1 ring-red-300">
+                    <BotonEnviar textoCargando="Quitando…" className="!bg-white !bg-none px-3 !py-1 text-sm !text-red-600 !shadow-none ring-1 ring-red-300">
                       Dar de baja
                     </BotonEnviar>
                   ) : (

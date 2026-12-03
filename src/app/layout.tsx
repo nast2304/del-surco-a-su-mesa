@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Encabezado from "@/components/Encabezado";
 import RegistrarServiceWorker from "@/components/RegistrarServiceWorker";
-import FondoCampo from "@/components/FondoCampo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,15 +12,27 @@ export const metadata: Metadata = {
 };
 
 // Color de la barra del navegador / de la app instalada
-export const viewport: Viewport = { themeColor: "#2c7d38" };
+export const viewport: Viewport = { themeColor: "#1f5a36" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="min-h-screen">
-        <FondoCampo />
+      <head>
+        {/* Letras: Lexend (títulos) y Nunito Sans (texto) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap"
+        />
+      </head>
+      <body className="min-h-screen overflow-x-clip">
         <Encabezado />
-        <main className="mx-auto max-w-5xl px-4 pt-6 pb-32">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">{children}</main>
+        <footer className="pb-10 text-center text-sm text-stone-500">
+          Proyecto para el Hackathon Alquicolibrí · Reto &quot;Del campo al mercado&quot;
+        </footer>
         <RegistrarServiceWorker />
       </body>
     </html>

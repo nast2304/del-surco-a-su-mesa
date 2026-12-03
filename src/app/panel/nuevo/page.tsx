@@ -36,7 +36,7 @@ export default async function AgregarProducto() {
   }
 
   return (
-    <form action={publicar} className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:grid-cols-2">
+    <form action={publicar} className="grid gap-4 rounded-2xl bg-white p-5 border border-linea shadow-tarjeta sm:grid-cols-2">
       <h2 className="text-lg font-semibold text-tierra sm:col-span-2">Publicar un producto nuevo</h2>
       <CamposProducto />
       <BotonEnviar textoCargando="Publicando…" className="sm:col-span-2">
