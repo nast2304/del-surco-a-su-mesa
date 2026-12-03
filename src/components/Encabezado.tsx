@@ -8,8 +8,10 @@ export default async function Encabezado() {
   return (
     <header className="border-b border-stone-200 bg-white">
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-3 text-sm">
-        <Link href="/" className="mr-auto text-lg font-bold text-surco">
-          🌱 Del surco a su mesa
+        <Link href="/" className="mr-auto flex items-center gap-2 text-lg font-bold text-surco">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/iconos/logo-96.png" alt="" width={32} height={32} className="rounded-lg" />
+          Del surco a su mesa
         </Link>
         <Link href="/catalogo">Catálogo</Link>
         {rol === "productor" && <Link href="/panel">Mi panel</Link>}
