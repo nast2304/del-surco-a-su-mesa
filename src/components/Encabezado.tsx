@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { obtenerSesion } from "@/lib/supabase/server";
+import MenuUsuario from "@/components/MenuUsuario";
 
 // Celular: 2 renglones → [logo · nombre ..... cuenta] / [Catálogo · Mi panel · Solicitudes]
 // Escritorio (sm+): 1 renglón → [logo · nombre ..... enlaces · cuenta]
@@ -8,7 +9,6 @@ export default async function Encabezado() {
   const perfil = sesion?.perfil;
   const rol = perfil?.rol;
   const nombre = perfil?.nombre ?? "";
-  const primerNombre = nombre.split(" ")[0];
 
   const enlace = "whitespace-nowrap rounded px-2 py-1 text-stone-700 hover:bg-surco-claro hover:text-surco";
 
@@ -47,25 +47,7 @@ export default async function Encabezado() {
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {sesion ? (
-              <>
-                <span title={`${nombre} · ${rol}`} className="flex items-center gap-2 text-stone-500">
-                  <span
-                    aria-hidden
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-surco-claro font-semibold text-surco"
-                  >
-                    {primerNombre.charAt(0).toUpperCase() || "?"}
-                  </span>
-                  <span className="hidden md:inline">
-                    {primerNombre} · {rol}
-                  </span>
-                  <span className="sr-only md:hidden">
-                    {nombre}, {rol}
-                  </span>
-                </span>
-                <form action="/auth/salir" method="post">
-                  <button className="rounded border px-3 py-1">Salir</button>
-                </form>
-              </>
+              <MenuUsuario nombre={nombre} rol={rol ?? ""} correo={sesion.user.email ?? ""} />
             ) : (
               <>
                 <Link href="/login" className={enlace}>
