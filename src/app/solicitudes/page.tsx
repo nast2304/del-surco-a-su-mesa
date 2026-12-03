@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import { ESTADOS, type EstadoSolicitud } from "@/lib/types";
+import BotonEnviar from "@/components/BotonEnviar";
 
 const colores: Record<EstadoSolicitud, string> = {
   pendiente: "bg-maiz/30 text-tierra",
@@ -59,7 +60,9 @@ export default async function Solicitudes() {
                     </option>
                   ))}
                 </select>
-                <button className="rounded bg-surco px-2 text-sm text-white">Actualizar</button>
+                <BotonEnviar textoCargando="…" className="px-2 !py-1 text-sm">
+                  Actualizar
+                </BotonEnviar>
               </form>
             )}
           </li>

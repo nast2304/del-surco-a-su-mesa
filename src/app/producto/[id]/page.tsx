@@ -2,6 +2,7 @@
 import { notFound, redirect } from "next/navigation";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import EtiquetaPrueba from "@/components/EtiquetaPrueba";
+import BotonEnviar from "@/components/BotonEnviar";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -69,7 +70,9 @@ export default async function FichaProducto({ params }: Props) {
             <h2 className="font-semibold">Hacer solicitud</h2>
             <input name="cantidad" type="number" min={1} max={p.disponibilidad} defaultValue={1} required className="w-full rounded border p-2" />
             <textarea name="mensaje" placeholder="Mensaje para el productor (opcional)" className="w-full rounded border p-2" />
-            <button className="w-full rounded bg-surco py-2 text-white">Enviar solicitud</button>
+            <BotonEnviar textoCargando="Enviando…" className="w-full">
+              Enviar solicitud
+            </BotonEnviar>
           </form>
         ) : (
           !sesion && <p className="text-sm">Inicia sesión como comprador para hacer una solicitud.</p>
