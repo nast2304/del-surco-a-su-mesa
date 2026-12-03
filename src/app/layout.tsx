@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // Color de la barra del navegador / de la app instalada
-export const viewport: Viewport = { themeColor: "#3f7d3a" };
+export const viewport: Viewport = { themeColor: "#2c7d38" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
