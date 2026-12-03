@@ -10,7 +10,7 @@ export default async function Encabezado() {
   const rol = perfil?.rol;
   const nombre = perfil?.nombre ?? "";
 
-  const enlace = "whitespace-nowrap rounded px-2 py-1 text-stone-700 hover:bg-surco-claro hover:text-surco";
+  const enlace = "whitespace-nowrap rounded-lg px-2.5 py-1.5 font-medium text-stone-700 transition hover:bg-surco-claro hover:text-surco";
 
   const enlaces = (
     <>
@@ -31,7 +31,7 @@ export default async function Encabezado() {
   );
 
   return (
-    <header className="border-b border-stone-200 bg-white text-sm">
+    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 text-sm shadow-sm backdrop-blur">
       <div className="mx-auto max-w-5xl px-4">
         {/* Renglón principal: nunca se divide; si no cabe, se recorta el nombre de la app */}
         <div className="flex items-center gap-2 py-2 sm:gap-3">
@@ -53,7 +53,7 @@ export default async function Encabezado() {
                 <Link href="/login" className={enlace}>
                   Entrar
                 </Link>
-                <Link href="/registro" className="whitespace-nowrap rounded bg-surco px-2 py-1 text-white sm:px-3">
+                <Link href="/registro" className="whitespace-nowrap rounded-lg bg-surco px-2.5 py-1.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro sm:px-3">
                   Registrarme
                 </Link>
               </>

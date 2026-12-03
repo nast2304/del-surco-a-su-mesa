@@ -36,31 +36,36 @@ export default async function Solicitudes() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{esProductor ? "Solicitudes recibidas" : "Mis solicitudes"}</h1>
-      {!solicitudes?.length && <p className="text-stone-500">Aún no hay solicitudes.</p>}
+      <h1 className="text-3xl font-bold text-tierra">{esProductor ? "Solicitudes recibidas" : "Mis solicitudes"}</h1>
+      {!solicitudes?.length && (
+        <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center text-stone-500">
+          <p className="text-4xl">📋</p>
+          <p className="mt-2">Aún no hay solicitudes.</p>
+        </div>
+      )}
 
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {solicitudes?.map((s) => (
-          <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-white p-3 shadow">
-            <div className="flex-1">
+          <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200">
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">
                 {s.cantidad} {s.productos?.unidad} de {s.productos?.nombre}
               </p>
               {esProductor && <p className="text-sm">Comprador: {s.comprador?.nombre} {s.comprador?.telefono && `· ${s.comprador.telefono}`}</p>}
-              {s.mensaje && <p className="text-sm text-stone-500">“{s.mensaje}”</p>}
+              {s.mensaje && <p className="mt-1 text-sm italic text-stone-500">“{s.mensaje}”</p>}
             </div>
-            <span className={`rounded px-2 py-0.5 text-sm capitalize ${colores[s.estado as EstadoSolicitud]}`}>{s.estado}</span>
+            <span className={`rounded-full px-3 py-0.5 text-sm font-medium capitalize ${colores[s.estado as EstadoSolicitud]}`}>{s.estado}</span>
             {esProductor && (
               <form action={cambiarEstado} className="flex gap-1">
                 <input type="hidden" name="id" value={s.id} />
-                <select name="estado" defaultValue={s.estado} className="rounded border p-1 text-sm">
+                <select name="estado" defaultValue={s.estado} className="rounded-lg border p-1.5 text-sm">
                   {ESTADOS.map((e) => (
                     <option key={e} value={e}>
                       {e}
                     </option>
                   ))}
                 </select>
-                <BotonEnviar textoCargando="…" className="px-2 !py-1 text-sm">
+                <BotonEnviar textoCargando="…" className="px-3 !py-1.5 text-sm">
                   Actualizar
                 </BotonEnviar>
               </form>

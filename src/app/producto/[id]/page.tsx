@@ -39,47 +39,48 @@ export default async function FichaProducto({ params }: Props) {
     : null;
 
   return (
-    <article className="grid gap-6 md:grid-cols-2">
+    <article className="grid gap-8 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-stone-200 sm:p-6 md:grid-cols-2">
       {p.foto_url ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.foto_url} alt={p.nombre} className="w-full rounded-lg object-cover" />
+        <img src={p.foto_url} alt={p.nombre} className="w-full rounded-2xl object-cover shadow-sm" />
       ) : (
-        <div className="flex aspect-square items-center justify-center rounded-lg bg-surco-claro text-7xl">🥬</div>
+        <div className="flex aspect-square items-center justify-center rounded-2xl bg-surco-claro text-7xl">🥬</div>
       )}
 
-      <div className="space-y-3">
-        <h1 className="text-3xl font-bold">{p.nombre}</h1>
+      <div className="space-y-4">
+        <h1 className="text-3xl font-bold text-tierra">{p.nombre}</h1>
         {p.es_prueba && <EtiquetaPrueba />}
-        <p className="text-2xl text-surco">
+        <p className="text-3xl font-bold text-surco">
           ${p.precio} / {p.unidad}
         </p>
-        <p>{p.descripcion}</p>
-        <p className="text-sm text-stone-500">
-          {p.disponibilidad} disponibles · {p.municipios?.nombre ?? "Sin municipio"} · Productor:{" "}
-          {p.perfiles?.nombre}
-        </p>
+        <p className="leading-relaxed text-stone-700">{p.descripcion}</p>
+        <ul className="flex flex-wrap gap-2 text-sm text-stone-600">
+          <li className="rounded-full bg-stone-100 px-3 py-1">📦 {p.disponibilidad} disponibles</li>
+          <li className="rounded-full bg-stone-100 px-3 py-1">📍 {p.municipios?.nombre ?? "Sin municipio"}</li>
+          <li className="rounded-full bg-stone-100 px-3 py-1">👨‍🌾 Productor: {p.perfiles?.nombre}</li>
+        </ul>
 
         {whatsapp && (
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-block rounded bg-green-600 px-4 py-2 text-white">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-green-700">
             Escribir por WhatsApp
           </a>
         )}
 
         {!p.activo ? (
-          <p className="rounded bg-stone-100 p-3 text-sm text-stone-600">
+          <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-600">
             Este producto ya no está disponible.
           </p>
         ) : sesion?.perfil?.rol === "comprador" ? (
-          <form action={solicitar} className="space-y-2 rounded-lg bg-white p-4 shadow">
-            <h2 className="font-semibold">Hacer solicitud</h2>
-            <input name="cantidad" type="number" min={1} max={p.disponibilidad} defaultValue={1} required className="w-full rounded border p-2" />
-            <textarea name="mensaje" placeholder="Mensaje para el productor (opcional)" className="w-full rounded border p-2" />
+          <form action={solicitar} className="space-y-3 rounded-2xl bg-surco-claro/60 p-4 ring-1 ring-surco/20">
+            <h2 className="font-semibold text-surco">🧺 Hacer solicitud</h2>
+            <input name="cantidad" type="number" min={1} max={p.disponibilidad} defaultValue={1} required className="w-full rounded-lg border p-2.5" />
+            <textarea name="mensaje" placeholder="Mensaje para el productor (opcional)" className="w-full rounded-lg border p-2.5" />
             <BotonEnviar textoCargando="Enviando…" className="w-full">
               Enviar solicitud
             </BotonEnviar>
           </form>
         ) : (
-          !sesion && <p className="text-sm">Inicia sesión como comprador para hacer una solicitud.</p>
+          !sesion && <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-600">Inicia sesión como comprador para hacer una solicitud.</p>
         )}
       </div>
     </article>

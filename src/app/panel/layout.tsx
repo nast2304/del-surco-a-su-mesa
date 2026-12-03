@@ -22,8 +22,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Mi panel</h1>
-        <Link href="/solicitudes" className="rounded bg-maiz px-4 py-2 text-sm font-semibold text-tierra">
+        <h1 className="text-3xl font-bold text-tierra">Mi panel</h1>
+        <Link href="/solicitudes" className="rounded-full bg-maiz px-4 py-2 text-sm font-semibold text-tierra shadow-sm transition hover:brightness-105">
           Solicitudes pendientes: {pendientes ?? 0}
         </Link>
       </div>
