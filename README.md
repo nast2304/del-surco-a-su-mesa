@@ -104,7 +104,7 @@ Cada persona trabaja **solo en su área** y en su propia rama. El detalle de qui
 | # | Rama sugerida | Responsable de (carpetas) | Usuario GitHub |
 |---|---|---|---|
 | 1 | `feature/auth-perfiles` | `src/app/login/`, `src/app/registro/`, `src/app/auth/`, `src/lib/supabase/`, `src/lib/types.ts`, `src/middleware.ts` | @josedejesusamador27-create |
-| 2 | `feature/catalogo` | `src/app/catalogo/`, `src/app/producto/[id]/` | *pendiente* |
+| 2 | `feature/catalogo` | `src/app/catalogo/`, `src/app/producto/[id]/` | @nast2304 |
 | 3 | `feature/panel-productor` | `src/app/panel/` (alta, **edición** `/panel/editar/[id]` y baja) | @crissanchez123ms-del |
 | 4 | `feature/solicitudes` | `src/app/solicitudes/` (cambio de estado, datos de prueba) | @josedejesusamador27-create |
 | 5 | `feature/base-datos` | `supabase/schema.sql`, `supabase/seed.sql`, `supabase/permisos.sql` | @nast2304 |
