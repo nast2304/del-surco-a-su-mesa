@@ -70,7 +70,8 @@ create index productos_municipio_idx on productos (municipio_id);
 -- ---------- Solicitudes (pedido / contacto) ----------
 create table solicitudes (
   id              uuid primary key default gen_random_uuid(),
-  producto_id     uuid not null references productos (id) on delete cascade,
+  -- restrict: no se puede borrar un producto con solicitudes (se "da de baja" con activo = false)
+  producto_id     uuid not null references productos (id) on delete restrict,
   comprador_id    uuid not null references perfiles (id) on delete cascade,
   productor_id    uuid not null references perfiles (id) on delete cascade,
   cantidad        int not null check (cantidad > 0),
@@ -123,9 +124,14 @@ create policy "municipios lectura" on municipios for select using (true);
 create policy "perfiles lectura" on perfiles for select using (true);
 create policy "perfiles editar propio" on perfiles for update using (auth.uid() = id);
 
--- Productos: cualquiera ve los activos; el productor ve y administra los suyos
+-- Productos: cualquiera ve los activos; el productor ve y administra los suyos;
+-- el comprador sigue viendo los productos dados de baja de los que tiene solicitudes
 create policy "productos lectura" on productos for select
-  using (activo or auth.uid() = productor_id);
+  using (
+    activo
+    or auth.uid() = productor_id
+    or exists (select 1 from solicitudes s where s.producto_id = productos.id and s.comprador_id = auth.uid())
+  );
 create policy "productos alta" on productos for insert
   with check (
     auth.uid() = productor_id
