@@ -1,5 +1,6 @@
 // Campos del formulario de producto, compartidos por "Publicar" (/panel) y "Editar" (/panel/editar/[id])
 import type { Producto } from "@/lib/types";
+import CampoFoto from "@/components/CampoFoto";
 
 export const UNIDADES = ["kg", "pieza", "caja", "manojo", "costal", "litro", "docena"];
 
@@ -66,12 +67,7 @@ export default function CamposProducto({ producto }: { producto?: Producto }) {
       </label>
       <label className={etiqueta}>
         {producto?.foto_url ? "Cambiar foto (opcional)" : "Foto (opcional)"}
-        <input
-          name="foto"
-          type="file"
-          accept="image/*"
-          className={campo + " text-sm file:mr-2 file:rounded file:border-0 file:bg-surco-claro file:px-2 file:py-1"}
-        />
+        <CampoFoto className={campo + " text-sm file:mr-2 file:rounded file:border-0 file:bg-surco-claro file:px-2 file:py-1"} />
       </label>
     </>
   );
