@@ -13,17 +13,17 @@
 
 # ---------- Área: Autenticación y perfiles ----------
 # Responsable: @usuarioA
-/src/app/login/        @nast2304
-/src/app/registro/     @nast2304
-/src/app/auth/         @nast2304
+/src/app/login/        @josedejesusamador27-create
+/src/app/registro/     @josedejesusamador27-create
+/src/app/auth/         @josedejesusamador27-create
 /src/lib/supabase/     @nast2304
 /src/lib/types.ts      @nast2304
 /src/middleware.ts     @nast2304
 
 # ---------- Área: Catálogo y ficha de producto ----------
 # Responsable: @usuarioB
-/src/app/catalogo/     @nast2304
-/src/app/producto/     @nast2304
+/src/app/catalogo/     @josedejesusamador27-create
+/src/app/producto/     @josedejesusamador27-create
 
 # ---------- Área: Panel del productor ----------
 # Responsable: @usuarioC
@@ -31,14 +31,14 @@
 
 # ---------- Área: Solicitudes ----------
 # Responsable: @usuarioD
-/src/app/solicitudes/  @nast2304
+/src/app/solicitudes/  @josedejesusamador27-create
 
 # ---------- Área: Base de datos y seguridad ----------
 # Responsable: @usuarioE
 /supabase/             @nast2304
 
 # ---------- Archivos compartidos (revisión de todos) ----------
-/src/components/       @nast2304
+/src/components/       @josedejesusamador27-create
 /src/app/layout.tsx    @nast2304
 /src/app/page.tsx      @nast2304
 /src/app/globals.css   @nast2304
