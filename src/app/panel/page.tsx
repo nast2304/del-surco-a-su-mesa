@@ -4,7 +4,13 @@ import { revalidatePath } from "next/cache";
 import Link from "next/link";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import EtiquetaPrueba from "@/components/EtiquetaPrueba";
+import BotonEnviar from "@/components/BotonEnviar";
 import type { Producto } from "@/lib/types";
+
+const UNIDADES = ["kg", "pieza", "caja", "manojo", "costal", "litro", "docena"];
+// min-w-0 + w-full evitan que el campo de archivo ensanche la página en celular
+const etiqueta = "flex min-w-0 flex-col gap-1 text-sm font-medium text-stone-700";
+const campo = "w-full min-w-0 rounded border p-2 font-normal text-stone-900";
 
 export default async function Panel() {
   const sesion = await obtenerSesion();
@@ -36,7 +42,8 @@ export default async function Panel() {
     if (foto && foto.size > 0) {
       const ruta = `${user.id}/${Date.now()}-${foto.name}`;
       const { error } = await supabase.storage.from("fotos-productos").upload(ruta, foto);
-      if (!error) foto_url = supabase.storage.from("fotos-productos").getPublicUrl(ruta).data.publicUrl;
+      if (error) console.error("No se pudo subir la foto:", error.message);
+      else foto_url = supabase.storage.from("fotos-productos").getPublicUrl(ruta).data.publicUrl;
     }
 
     const { data: perfil } = await supabase.from("perfiles").select("municipio_id").eq("id", user.id).single();
@@ -71,15 +78,42 @@ export default async function Panel() {
         </Link>
       </div>
 
-      <form action={publicar} className="grid gap-2 rounded-lg bg-white p-4 shadow sm:grid-cols-2">
+      <form action={publicar} className="grid gap-3 rounded-lg bg-white p-4 shadow sm:grid-cols-2">
         <h2 className="font-semibold sm:col-span-2">Publicar producto</h2>
-        <input name="nombre" required placeholder="Nombre (ej. Jitomate saladet)" className="rounded border p-2 sm:col-span-2" />
-        <textarea name="descripcion" placeholder="Descripción" className="rounded border p-2 sm:col-span-2" />
-        <input name="precio" type="number" step="0.01" min={0} required placeholder="Precio" className="rounded border p-2" />
-        <input name="unidad" placeholder="Unidad (kg, pieza, caja…)" className="rounded border p-2" />
-        <input name="disponibilidad" type="number" min={0} required placeholder="Disponibilidad" className="rounded border p-2" />
-        <input name="foto" type="file" accept="image/*" capture="environment" className="rounded border p-2" />
-        <button className="rounded bg-surco py-2 text-white sm:col-span-2">Publicar</button>
+
+        <label className={etiqueta + " sm:col-span-2"}>
+          Nombre del producto
+          <input name="nombre" required placeholder="Ej. Jitomate saladet" className={campo} />
+        </label>
+        <label className={etiqueta + " sm:col-span-2"}>
+          Descripción
+          <textarea name="descripcion" placeholder="Ej. Cosecha de esta semana, sin químicos" className={campo} />
+        </label>
+        <label className={etiqueta}>
+          Precio (MXN)
+          <input name="precio" type="number" inputMode="decimal" step="0.01" min={0} required placeholder="Ej. 25" className={campo} />
+        </label>
+        <label className={etiqueta}>
+          Se vende por
+          <select name="unidad" defaultValue="kg" className={campo}>
+            {UNIDADES.map((u) => (
+              <option key={u} value={u}>
+                {u}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={etiqueta}>
+          Cantidad disponible
+          <input name="disponibilidad" type="number" inputMode="numeric" min={0} required placeholder="Ej. 80" className={campo} />
+        </label>
+        <label className={etiqueta}>
+          Foto (opcional)
+          <input name="foto" type="file" accept="image/*" className={campo + " text-sm file:mr-2 file:rounded file:border-0 file:bg-surco-claro file:px-2 file:py-1"} />
+        </label>
+        <BotonEnviar textoCargando="Publicando…" className="sm:col-span-2">
+          Publicar
+        </BotonEnviar>
       </form>
 
       <ul className="space-y-2">
@@ -95,7 +129,9 @@ export default async function Panel() {
             {/* TODO Persona 1: página /panel/editar/[id] para editar precio, disponibilidad y foto */}
             <form action={darDeBaja}>
               <input type="hidden" name="id" value={p.id} />
-              <button className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">Dar de baja</button>
+              <BotonEnviar textoCargando="Quitando…" className="!bg-white px-3 !py-1 text-sm !text-red-600 ring-1 ring-red-300">
+                Dar de baja
+              </BotonEnviar>
             </form>
           </li>
         ))}
