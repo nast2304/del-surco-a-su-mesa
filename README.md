@@ -8,8 +8,9 @@ Reto **"Del campo al mercado"** — Hackathon Alquicolibrí 2026.
 1. Un **productor** se registra y publica un producto (foto, descripción, precio, disponibilidad).
 2. Un **comprador** lo encuentra en el catálogo (búsqueda + filtro por municipio) y envía una **solicitud**.
 3. El productor consulta la solicitud en su panel y **actualiza su estado** (pendiente → aceptada → entregada).
+4. Cuando el productor la **acepta**, el comprador puede **pagar con Mercado Pago** (tarjeta, OXXO, SPEI). El productor ve la etiqueta **💳 Pagado**.
 
-Reglas del reto: no hay pasarela de pago, y los precios/disponibilidad de prueba se muestran con la etiqueta **"Dato de prueba"**.
+Los precios/disponibilidad de prueba se muestran con la etiqueta **"Dato de prueba"**. Los pagos usan las **credenciales de prueba** de Mercado Pago (no se cobra dinero real).
 
 ## Stack
 
@@ -18,6 +19,7 @@ Reglas del reto: no hay pasarela de pago, y los precios/disponibilidad de prueba
 | Frontend + backend | Next.js 15 (App Router, Server Actions) + TypeScript |
 | Base de datos, login, fotos | Supabase (Postgres + Auth + Storage, con RLS) |
 | Estilos | Tailwind CSS 4 |
+| Pagos | Mercado Pago Checkout Pro (API REST, modo de prueba) |
 | Publicación | Vercel |
 
 ## Arrancar en tu compu
@@ -36,6 +38,27 @@ Reglas del reto: no hay pasarela de pago, y los precios/disponibilidad de prueba
    npm run dev
    ```
    y abre http://localhost:3000
+
+### Pasarela de pago (Mercado Pago)
+
+Sin estas claves la app funciona igual, solo no aparece el botón **Pagar**.
+
+1. En Supabase → SQL Editor ejecuta `supabase/pagos.sql` (solo si ya habían corrido `schema.sql` antes; los proyectos nuevos ya lo traen).
+2. Crea una cuenta en [Mercado Pago Developers](https://www.mercadopago.com.mx/developers) → **Tus integraciones → Crear aplicación** (producto: *Checkout Pro*).
+3. En la aplicación, abre **Credenciales de prueba** y copia el **Access Token**.
+4. Agrega a `.env.local` (y en Vercel → Settings → Environment Variables):
+   ```
+   MP_ACCESS_TOKEN=TEST-...                 # Access Token de prueba de Mercado Pago
+   SUPABASE_SERVICE_ROLE_KEY=...            # Supabase → Project Settings → API → service_role
+   ```
+   Las dos son **secretas**: nunca con prefijo `NEXT_PUBLIC_` ni en el repo.
+5. Para probar, en Mercado Pago → **Cuentas de prueba** crea un *comprador de prueba* e inicia sesión con él al pagar. Usa las **tarjetas de prueba** que vienen en la documentación de Checkout Pro (nombre del titular `APRO` = aprobado, `OTHE` = rechazado).
+
+Cómo funciona por dentro:
+- El total (precio × cantidad) se calcula en el servidor; el navegador nunca manda el monto.
+- Al regresar de Mercado Pago (`/pagos/resultado`) y con el aviso automático (`/api/pagos/webhook`, solo en la versión publicada con https) el servidor **consulta el pago directamente a Mercado Pago** antes de marcar la solicitud como pagada.
+- Con la sesión normal solo se puede cambiar el `estado` de una solicitud; las columnas del pago solo las escribe el servidor con la clave `service_role`.
+- En `localhost` Mercado Pago no regresa solo: al terminar, toca **"Volver al sitio"**.
 
 > Solo **una** persona crea el proyecto de Supabase y comparte la URL y la anon key con el equipo por un medio privado (nunca en el repo).
 
@@ -61,7 +84,9 @@ src/
     catalogo/           Catálogo con búsqueda y filtro por municipio
     producto/[id]/      Ficha del producto + solicitud + botón de WhatsApp
     panel/              Panel del productor (publicar / dar de baja)
-    solicitudes/        Solicitudes del comprador / cambio de estado del productor
+    solicitudes/        Solicitudes del comprador / cambio de estado del productor / botón Pagar
+    pagos/resultado/    Regreso de Mercado Pago: confirma el pago
+    api/pagos/webhook/  Aviso automático de Mercado Pago
     auth/salir/         Cerrar sesión
 ```
 
@@ -70,7 +95,7 @@ src/
 - **municipios** — catálogo de municipios
 - **perfiles** — un perfil por usuario con `rol` (`productor` | `comprador`), teléfono y municipio
 - **productos** — del productor; `es_prueba` marca los datos de prueba
-- **solicitudes** — pedido/contacto del comprador con `estado` (`pendiente`, `aceptada`, `rechazada`, `entregada`)
+- **solicitudes** — pedido/contacto del comprador con `estado` (`pendiente`, `aceptada`, `rechazada`, `entregada`) y datos del pago (`pago_estado`, `pago_id`, `pago_monto`, `pagado_en`)
 
 ## Reparto del equipo
 
@@ -115,4 +140,5 @@ Nunca subas `.env.local`.
 - Mapa de productores por municipio
 - Calendario de temporada (qué hay cada mes)
 - PWA instalable para zonas con mala señal
+- Descontar la disponibilidad del producto cuando se paga
 - Código QR por productor para su puesto en el mercado

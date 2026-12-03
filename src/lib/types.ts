@@ -40,6 +40,11 @@ export interface Solicitud {
   cantidad: number;
   mensaje: string | null;
   estado: EstadoSolicitud;
+  /** null = sin pagar; si no, el estado del pago en Mercado Pago (approved, pending, rejected…) */
+  pago_estado: string | null;
+  pago_id: string | null;
+  pago_monto: number | null;
+  pagado_en: string | null;
   creado_en: string;
   actualizado_en: string;
 }
