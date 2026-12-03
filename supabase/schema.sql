@@ -98,6 +98,17 @@ create trigger solicitudes_actualizado before update on solicitudes
   for each row execute function public.tocar_actualizado();
 
 -- =============================================================
+-- Permisos de la API (los proyectos nuevos de Supabase ya no los dan solos).
+-- RLS (abajo) sigue decidiendo QUÉ filas ve o cambia cada usuario.
+-- Si ya corriste este archivo sin esta parte, ejecuta solo supabase/permisos.sql
+-- =============================================================
+grant usage on schema public to anon, authenticated;
+grant select on municipios, perfiles, productos, solicitudes to anon, authenticated;
+grant update on perfiles to authenticated;
+grant insert, update, delete on productos to authenticated;
+grant insert, update on solicitudes to authenticated;
+
+-- =============================================================
 -- Seguridad por filas (RLS)
 -- =============================================================
 alter table municipios  enable row level security;
