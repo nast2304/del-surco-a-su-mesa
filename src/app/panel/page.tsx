@@ -5,12 +5,9 @@ import Link from "next/link";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import EtiquetaPrueba from "@/components/EtiquetaPrueba";
 import BotonEnviar from "@/components/BotonEnviar";
+import CamposProducto from "@/components/CamposProducto";
+import { leerCamposProducto, subirFoto } from "@/lib/productos";
 import type { Producto } from "@/lib/types";
-
-const UNIDADES = ["kg", "pieza", "caja", "manojo", "costal", "litro", "docena"];
-// min-w-0 + w-full evitan que el campo de archivo ensanche la página en celular
-const etiqueta = "flex min-w-0 flex-col gap-1 text-sm font-medium text-stone-700";
-const campo = "w-full min-w-0 rounded border p-2 font-normal text-stone-900";
 
 export default async function Panel() {
   const sesion = await obtenerSesion();
@@ -37,25 +34,12 @@ export default async function Panel() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) redirect("/login");
 
-    // Foto opcional → Storage (bucket fotos-productos, carpeta = id del productor)
-    let foto_url: string | null = null;
-    const foto = formData.get("foto") as File | null;
-    if (foto && foto.size > 0) {
-      const ruta = `${user.id}/${Date.now()}-${foto.name}`;
-      const { error } = await supabase.storage.from("fotos-productos").upload(ruta, foto);
-      if (error) console.error("No se pudo subir la foto:", error.message);
-      else foto_url = supabase.storage.from("fotos-productos").getPublicUrl(ruta).data.publicUrl;
-    }
-
+    const foto_url = await subirFoto(supabase, user.id, formData);
     const { data: perfil } = await supabase.from("perfiles").select("municipio_id").eq("id", user.id).single();
 
     await supabase.from("productos").insert({
+      ...leerCamposProducto(formData),
       productor_id: user.id,
-      nombre: String(formData.get("nombre")),
-      descripcion: String(formData.get("descripcion") ?? ""),
-      precio: Number(formData.get("precio")),
-      unidad: String(formData.get("unidad") || "kg"),
-      disponibilidad: Number(formData.get("disponibilidad")),
       municipio_id: perfil?.municipio_id ?? null,
       foto_url,
       es_prueba: true,
@@ -87,37 +71,7 @@ export default async function Panel() {
 
       <form action={publicar} className="grid gap-3 rounded-lg bg-white p-4 shadow sm:grid-cols-2">
         <h2 className="font-semibold sm:col-span-2">Publicar producto</h2>
-
-        <label className={etiqueta + " sm:col-span-2"}>
-          Nombre del producto
-          <input name="nombre" required placeholder="Ej. Jitomate saladet" className={campo} />
-        </label>
-        <label className={etiqueta + " sm:col-span-2"}>
-          Descripción
-          <textarea name="descripcion" placeholder="Ej. Cosecha de esta semana, sin químicos" className={campo} />
-        </label>
-        <label className={etiqueta}>
-          Precio (MXN)
-          <input name="precio" type="number" inputMode="decimal" step="0.01" min={0} required placeholder="Ej. 25" className={campo} />
-        </label>
-        <label className={etiqueta}>
-          Se vende por
-          <select name="unidad" defaultValue="kg" className={campo}>
-            {UNIDADES.map((u) => (
-              <option key={u} value={u}>
-                {u}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={etiqueta}>
-          Cantidad disponible
-          <input name="disponibilidad" type="number" inputMode="numeric" min={0} required placeholder="Ej. 80" className={campo} />
-        </label>
-        <label className={etiqueta}>
-          Foto (opcional)
-          <input name="foto" type="file" accept="image/*" className={campo + " text-sm file:mr-2 file:rounded file:border-0 file:bg-surco-claro file:px-2 file:py-1"} />
-        </label>
+        <CamposProducto />
         <BotonEnviar textoCargando="Publicando…" className="sm:col-span-2">
           Publicar
         </BotonEnviar>
@@ -125,7 +79,7 @@ export default async function Panel() {
 
       <ul className="space-y-2">
         {(productos as Producto[] | null)?.map((p) => (
-          <li key={p.id} className={`flex items-center gap-3 rounded-lg p-3 shadow ${p.activo ? "bg-white" : "bg-stone-100 text-stone-500"}`}>
+          <li key={p.id} className={`flex flex-wrap items-center gap-3 rounded-lg p-3 shadow ${p.activo ? "bg-white" : "bg-stone-100 text-stone-500"}`}>
             <div className="min-w-0 flex-1">
               <p className="font-semibold">
                 {p.nombre}
@@ -136,7 +90,9 @@ export default async function Panel() {
               </p>
               {p.es_prueba && <EtiquetaPrueba />}
             </div>
-            {/* TODO Persona 1: página /panel/editar/[id] para editar precio, disponibilidad y foto */}
+            <Link href={`/panel/editar/${p.id}`} className="rounded px-3 py-1 text-sm text-surco ring-1 ring-surco">
+              Editar
+            </Link>
             <form action={cambiarPublicacion}>
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="activo" value={String(!p.activo)} />
