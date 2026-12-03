@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Encabezado from "@/components/Encabezado";
 import RegistrarServiceWorker from "@/components/RegistrarServiceWorker";
+import FondoCampo from "@/components/FondoCampo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,8 +19,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es">
       <body className="min-h-screen">
+        <FondoCampo />
         <Encabezado />
-        <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+        <main className="mx-auto max-w-5xl px-4 pt-6 pb-32">{children}</main>
         <RegistrarServiceWorker />
       </body>
     </html>
