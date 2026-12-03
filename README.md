@@ -74,11 +74,26 @@ src/
 
 ## Reparto del equipo
 
-| Persona | Rama sugerida | Responsable de |
-|---|---|---|
-| 1 | `feature/panel-productor` | Login/registro, panel: alta, **edición** (`/panel/editar/[id]`, pendiente) y baja |
-| 2 | `feature/catalogo` | Catálogo, búsqueda, filtros, ficha del producto, diseño móvil |
-| 3 | `feature/solicitudes` | Solicitudes, cambio de estado, datos de prueba para la demo |
+Cada persona trabaja **solo en su área** y en su propia rama. El detalle de quién revisa qué está en [`.github/CODEOWNERS`](.github/CODEOWNERS).
+
+| # | Rama sugerida | Responsable de (carpetas) | Usuario GitHub |
+|---|---|---|---|
+| 1 | `feature/auth-perfiles` | `src/app/login/`, `src/app/registro/`, `src/app/auth/`, `src/lib/supabase/`, `src/lib/types.ts`, `src/middleware.ts` | @nast2304 |
+| 2 | `feature/catalogo` | `src/app/catalogo/`, `src/app/producto/[id]/` | *pendiente* |
+| 3 | `feature/panel-productor` | `src/app/panel/` (alta, **edición** `/panel/editar/[id]` y baja) | *pendiente* |
+| 4 | `feature/solicitudes` | `src/app/solicitudes/` (cambio de estado, datos de prueba) | *pendiente* |
+| 5 | `feature/base-datos` | `supabase/schema.sql`, `supabase/seed.sql`, `supabase/permisos.sql` | *pendiente* |
+| — | *(compartido)* | `src/components/`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css` | *todo el equipo* |
+
+> ⚠️ **Archivos compartidos:** si necesitas cambiar `Encabezado.tsx`, `layout.tsx`, `types.ts` o `globals.css`, avisa al equipo antes para evitar conflictos.
+
+### Reglas del equipo
+
+1. **Nunca** hacer `push` directo a `main`: todo entra por Pull Request.
+2. Actualiza `main` **antes** de empezar cada tarea.
+3. Una rama por tarea, no una rama eterna por persona.
+4. Prefijos permitidos: `feature/`, `fix/`, `chore/`.
+5. Al abrir el PR, completa la plantilla y pide revisión a quien corresponda.
 
 ## Cómo trabajamos con Git
 

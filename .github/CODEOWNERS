@@ -1,0 +1,44 @@
+# ============================================================
+# CODEOWNERS — ¿Quién revisa cada parte del proyecto?
+# ------------------------------------------------------------
+# GitHub asigna automáticamente a estas personas como revisores
+# cuando un Pull Request toca la carpeta indicada.
+#
+# CÓMO EDITARLO:
+#   1. Reemplaza @usuarioX por el usuario real de GitHub.
+#   2. Si una persona no tiene cuenta vinculada, primero debe
+#      configurar su correo en GitHub (Settings > Emails).
+#   3. El último patrón que coincide es el que gana.
+# ============================================================
+
+# ---------- Área: Autenticación y perfiles ----------
+# Responsable: @usuarioA
+/src/app/login/        @nast2304
+/src/app/registro/     @nast2304
+/src/app/auth/         @nast2304
+/src/lib/supabase/     @nast2304
+/src/lib/types.ts      @nast2304
+/src/middleware.ts     @nast2304
+
+# ---------- Área: Catálogo y ficha de producto ----------
+# Responsable: @usuarioB
+/src/app/catalogo/     @nast2304
+/src/app/producto/     @nast2304
+
+# ---------- Área: Panel del productor ----------
+# Responsable: @usuarioC
+/src/app/panel/        @nast2304
+
+# ---------- Área: Solicitudes ----------
+# Responsable: @usuarioD
+/src/app/solicitudes/  @nast2304
+
+# ---------- Área: Base de datos y seguridad ----------
+# Responsable: @usuarioE
+/supabase/             @nast2304
+
+# ---------- Archivos compartidos (revisión de todos) ----------
+/src/components/       @nast2304
+/src/app/layout.tsx    @nast2304
+/src/app/page.tsx      @nast2304
+/src/app/globals.css   @nast2304
