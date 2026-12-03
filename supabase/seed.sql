@@ -1,10 +1,11 @@
--- Datos iniciales. Ajusten la lista a los municipios de su región.
+-- Municipios de la región (Estado de México).
+-- El orden importa: los id 1 a 5 se asignan en este orden.
 insert into municipios (nombre) values
-  ('Municipio 1'),
-  ('Municipio 2'),
-  ('Municipio 3'),
-  ('Municipio 4'),
-  ('Municipio 5')
+  ('Sultepec'),
+  ('Texcaltitlán'),
+  ('Almoloya de Alquisiras'),
+  ('Coatepec Harinas'),
+  ('Zacualpan')
 on conflict (nombre) do nothing;
 
 -- Los productores, productos y solicitudes de prueba se crean desde la app
