@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tierra: #6b4423;
+  --color-surco: #3f7d3a;
+  --color-surco-claro: #e8f3e6;
+  --color-maiz: #f2b632;
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}
