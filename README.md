@@ -105,9 +105,9 @@ Cada persona trabaja **solo en su área** y en su propia rama. El detalle de qui
 |---|---|---|---|
 | 1 | `feature/auth-perfiles` | `src/app/login/`, `src/app/registro/`, `src/app/auth/`, `src/lib/supabase/`, `src/lib/types.ts`, `src/middleware.ts` | @nast2304 |
 | 2 | `feature/catalogo` | `src/app/catalogo/`, `src/app/producto/[id]/` | *pendiente* |
-| 3 | `feature/panel-productor` | `src/app/panel/` (alta, **edición** `/panel/editar/[id]` y baja) | *pendiente* |
+| 3 | `feature/panel-productor` | `src/app/panel/` (alta, **edición** `/panel/editar/[id]` y baja) | @nast2304 |
 | 4 | `feature/solicitudes` | `src/app/solicitudes/` (cambio de estado, datos de prueba) | *pendiente* |
-| 5 | `feature/base-datos` | `supabase/schema.sql`, `supabase/seed.sql`, `supabase/permisos.sql` | *pendiente* |
+| 5 | `feature/base-datos` | `supabase/schema.sql`, `supabase/seed.sql`, `supabase/permisos.sql` | @nast2304 |
 | — | *(compartido)* | `src/components/`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css` | *todo el equipo* |
 
 > ⚠️ **Archivos compartidos:** si necesitas cambiar `Encabezado.tsx`, `layout.tsx`, `types.ts` o `globals.css`, avisa al equipo antes para evitar conflictos.
