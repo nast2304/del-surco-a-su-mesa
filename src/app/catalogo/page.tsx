@@ -23,12 +23,15 @@ export default async function Catalogo({ searchParams }: Props) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Catálogo</h1>
+      <div>
+        <h1 className="text-3xl font-bold text-tierra">Catálogo</h1>
+        <p className="mt-1 text-stone-600">Productos frescos de productores de la región.</p>
+      </div>
 
       {/* Formulario GET: los filtros viven en la URL (?q=...&municipio=...) */}
-      <form className="flex flex-wrap gap-2">
-        <input name="q" defaultValue={q} placeholder="Buscar producto (ej. tomate)" className="min-w-48 flex-1 rounded border p-2" />
-        <select name="municipio" defaultValue={municipio} className="rounded border p-2">
+      <form className="flex flex-wrap gap-2 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-stone-200">
+        <input name="q" defaultValue={q} placeholder="🔎 Buscar producto (ej. tomate)" className="min-w-48 flex-1 rounded-lg border p-2.5" />
+        <select name="municipio" defaultValue={municipio} className="rounded-lg border p-2.5">
           <option value="">Todos los municipios</option>
           {(municipios as Municipio[] | null)?.map((m) => (
             <option key={m.id} value={m.id}>
@@ -36,28 +39,36 @@ export default async function Catalogo({ searchParams }: Props) {
             </option>
           ))}
         </select>
-        <button className="rounded bg-surco px-4 text-white">Buscar</button>
+        <button className="rounded-lg bg-surco px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro">Buscar</button>
       </form>
 
-      {!productos?.length && <p className="text-stone-500">No hay productos con esos filtros.</p>}
+      {!productos?.length && (
+        <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center text-stone-500">
+          <p className="text-4xl">🧺</p>
+          <p className="mt-2">No hay productos con esos filtros.</p>
+        </div>
+      )}
 
-      <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      <ul className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
         {(productos as (Producto & { municipios: { nombre: string } | null })[] | null)?.map((p) => (
-          <li key={p.id} className="overflow-hidden rounded-lg bg-white shadow">
-            <Link href={`/producto/${p.id}`}>
+          <li
+            key={p.id}
+            className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200 transition hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            <Link href={`/producto/${p.id}`} className="block">
               {p.foto_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.foto_url} alt={p.nombre} className="h-40 w-full object-cover" />
+                <img src={p.foto_url} alt={p.nombre} className="h-44 w-full object-cover transition duration-300 group-hover:scale-105" />
               ) : (
-                <div className="flex h-40 items-center justify-center bg-surco-claro text-4xl">🥬</div>
+                <div className="flex h-44 items-center justify-center bg-surco-claro text-5xl">🥬</div>
               )}
-              <div className="space-y-1 p-3">
-                <h2 className="font-semibold">{p.nombre}</h2>
-                <p className="text-surco">
+              <div className="space-y-1.5 p-4">
+                <h2 className="text-lg font-semibold group-hover:text-surco">{p.nombre}</h2>
+                <p className="text-xl font-bold text-surco">
                   ${p.precio} / {p.unidad}
                 </p>
                 <p className="text-sm text-stone-500">
-                  {p.municipios?.nombre ?? "Sin municipio"} · {p.disponibilidad} disponibles
+                  📍 {p.municipios?.nombre ?? "Sin municipio"} · {p.disponibilidad} disponibles
                 </p>
                 {p.es_prueba && <EtiquetaPrueba />}
               </div>

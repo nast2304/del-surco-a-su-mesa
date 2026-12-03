@@ -6,7 +6,7 @@ export const UNIDADES = ["kg", "pieza", "caja", "manojo", "costal", "litro", "do
 
 // min-w-0 + w-full evitan que el campo de archivo ensanche la página en celular
 const etiqueta = "flex min-w-0 flex-col gap-1 text-sm font-medium text-stone-700";
-const campo = "w-full min-w-0 rounded border p-2 font-normal text-stone-900";
+const campo = "w-full min-w-0 rounded-lg border p-2.5 font-normal text-stone-900";
 
 export default function CamposProducto({ producto }: { producto?: Producto }) {
   // Si el producto tiene una unidad que no está en la lista, se conserva como opción

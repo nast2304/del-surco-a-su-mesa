@@ -13,13 +13,13 @@ export default function PestanasPanel({ totalProductos }: { totalProductos: numb
   ];
 
   return (
-    <nav aria-label="Menú del panel" className="grid grid-cols-2 gap-1 rounded-lg bg-stone-200 p-1 text-sm font-semibold">
+    <nav aria-label="Menú del panel" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-200/70 p-1 text-sm font-semibold">
       {pestanas.map((p) => (
         <Link
           key={p.href}
           href={p.href}
           aria-current={p.activa ? "page" : undefined}
-          className={`rounded-md px-3 py-2 text-center transition ${
+          className={`rounded-lg px-3 py-2 text-center transition ${
             p.activa ? "bg-white text-surco shadow" : "text-stone-600 hover:text-surco"
           }`}
         >

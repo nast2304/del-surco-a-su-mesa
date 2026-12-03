@@ -56,8 +56,8 @@ export default async function EditarProducto({ params }: Props) {
         ← Volver a mis productos
       </Link>
 
-      <form action={guardar} className="grid gap-3 rounded-lg bg-white p-4 shadow sm:grid-cols-2">
-        <h2 className="font-semibold sm:col-span-2">Editar producto</h2>
+      <form action={guardar} className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:grid-cols-2">
+        <h2 className="text-lg font-semibold text-tierra sm:col-span-2">Editar producto</h2>
 
         {producto.foto_url && (
           // eslint-disable-next-line @next/next/no-img-element

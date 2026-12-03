@@ -46,9 +46,10 @@ export default async function MisProductos({ searchParams }: Props) {
       )}
 
       {productos.length === 0 ? (
-        <div className="rounded-lg bg-white p-6 text-center shadow">
-          <p className="text-stone-600">Todavía no has publicado productos.</p>
-          <Link href="/panel/nuevo" className="mt-3 inline-block rounded bg-surco px-4 py-2 text-white">
+        <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-white/60 p-10 text-center">
+          <p className="text-4xl">🌱</p>
+          <p className="mt-2 text-stone-600">Todavía no has publicado productos.</p>
+          <Link href="/panel/nuevo" className="mt-4 inline-block rounded-lg bg-surco px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro">
             Agregar mi primer producto
           </Link>
         </div>
@@ -57,7 +58,7 @@ export default async function MisProductos({ searchParams }: Props) {
           {productos.map((p) => (
             <li
               key={p.id}
-              className={`flex flex-wrap items-center gap-3 rounded-lg p-3 shadow ${
+              className={`flex flex-wrap items-center gap-3 rounded-2xl p-3 shadow-sm ring-1 ring-stone-200 ${
                 p.activo ? "bg-white" : "bg-stone-100 text-stone-500"
               }`}
             >
@@ -66,10 +67,10 @@ export default async function MisProductos({ searchParams }: Props) {
                 <img
                   src={p.foto_url}
                   alt=""
-                  className={`h-14 w-14 shrink-0 rounded object-cover ${p.activo ? "" : "opacity-50 grayscale"}`}
+                  className={`h-16 w-16 shrink-0 rounded-xl object-cover ${p.activo ? "" : "opacity-50 grayscale"}`}
                 />
               ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded bg-surco-claro text-2xl">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-surco-claro text-2xl">
                   🥬
                 </div>
               )}
@@ -84,7 +85,7 @@ export default async function MisProductos({ searchParams }: Props) {
                 {p.es_prueba && <EtiquetaPrueba />}
               </div>
               <div className="flex gap-2">
-                <Link href={`/panel/editar/${p.id}`} className="rounded px-3 py-1 text-sm text-surco ring-1 ring-surco">
+                <Link href={`/panel/editar/${p.id}`} className="rounded-lg px-3 py-1 text-sm font-semibold text-surco ring-1 ring-surco transition hover:bg-surco-claro">
                   Editar
                 </Link>
                 <form action={cambiarPublicacion}>
