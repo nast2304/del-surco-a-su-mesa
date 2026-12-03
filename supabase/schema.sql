@@ -77,6 +77,11 @@ create table solicitudes (
   cantidad        int not null check (cantidad > 0),
   mensaje         text,
   estado          estado_solicitud not null default 'pendiente',
+  -- Pago con Mercado Pago (solo lo escribe el servidor al confirmar el pago)
+  pago_estado     text,                                  -- null = sin pagar; approved, pending, rejected...
+  pago_id         text,
+  pago_monto      numeric(10, 2),
+  pagado_en       timestamptz,
   creado_en       timestamptz not null default now(),
   actualizado_en  timestamptz not null default now()
 );
@@ -107,7 +112,9 @@ grant usage on schema public to anon, authenticated;
 grant select on municipios, perfiles, productos, solicitudes to anon, authenticated;
 grant update on perfiles to authenticated;
 grant insert, update, delete on productos to authenticated;
-grant insert, update on solicitudes to authenticated;
+grant insert on solicitudes to authenticated;
+-- Con la sesión normal solo se cambia "estado"; las columnas del pago las escribe el servidor
+grant update (estado) on solicitudes to authenticated;
 
 -- =============================================================
 -- Seguridad por filas (RLS)

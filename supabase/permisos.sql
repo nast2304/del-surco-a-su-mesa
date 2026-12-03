@@ -5,4 +5,5 @@ grant usage on schema public to anon, authenticated;
 grant select on municipios, perfiles, productos, solicitudes to anon, authenticated;
 grant update on perfiles to authenticated;
 grant insert, update, delete on productos to authenticated;
-grant insert, update on solicitudes to authenticated;
+grant insert on solicitudes to authenticated;
+grant update (estado) on solicitudes to authenticated;  -- las columnas del pago solo las escribe el servidor
