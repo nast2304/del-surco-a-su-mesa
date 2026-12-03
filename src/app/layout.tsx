@@ -1,11 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Encabezado from "@/components/Encabezado";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Del surco a su mesa",
   description: "Conectamos a pequeños productores con compradores de su región.",
+  applicationName: "Del surco a su mesa",
+  // En iPhone, al agregarla a la pantalla de inicio se abre sin la barra del navegador
+  appleWebApp: { capable: true, title: "Del surco", statusBarStyle: "default" },
 };
+
+// Color de la barra del navegador / de la app instalada
+export const viewport: Viewport = { themeColor: "#3f7d3a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
