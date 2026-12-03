@@ -44,20 +44,20 @@ export default async function EditarProducto({ params }: Props) {
       .eq("id", id)
       .eq("productor_id", user.id);
 
-    revalidatePath("/panel");
+    revalidatePath("/panel", "layout");
     revalidatePath("/catalogo");
     revalidatePath(`/producto/${id}`);
     redirect("/panel");
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <Link href="/panel" className="text-sm text-surco underline">
-        ← Volver a mi panel
+        ← Volver a mis productos
       </Link>
 
       <form action={guardar} className="grid gap-3 rounded-lg bg-white p-4 shadow sm:grid-cols-2">
-        <h1 className="text-xl font-bold sm:col-span-2">Editar producto</h1>
+        <h2 className="font-semibold sm:col-span-2">Editar producto</h2>
 
         {producto.foto_url && (
           // eslint-disable-next-line @next/next/no-img-element
