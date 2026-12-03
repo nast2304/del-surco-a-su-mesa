@@ -12,6 +12,14 @@
 
 body {
   @apply bg-crema text-stone-900 antialiased;
+  /* Fondo: manchas suaves de color (verde surco y amarillo maíz)
+     + líneas diagonales muy tenues que recuerdan los surcos de la tierra */
+  background-image:
+    radial-gradient(60rem 30rem at 0% 0%, rgb(63 125 58 / 0.12), transparent 70%),
+    radial-gradient(50rem 28rem at 100% 15%, rgb(242 182 50 / 0.14), transparent 70%),
+    radial-gradient(60rem 30rem at 50% 110%, rgb(107 68 35 / 0.08), transparent 70%),
+    repeating-linear-gradient(-35deg, rgb(107 68 35 / 0.035) 0 2px, transparent 2px 22px);
+  background-attachment: fixed;
 }
 
 /* Estilo común de campos de formulario (solo apariencia; no cambia su funcionamiento) */
