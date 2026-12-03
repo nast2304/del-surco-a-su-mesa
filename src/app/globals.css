@@ -1,33 +1,145 @@
 @import "tailwindcss";
 
+/* Diseño "el campo conectado": verde bosque y milpa, dorado de maíz y naranja de barro.
+   Los nombres de color se conservan (surco, maiz, tierra…) para no tocar las páginas que ya los usan. */
 @theme {
-  --color-tierra: #6b4423;
-  --color-surco: #3f7d3a;
-  --color-surco-oscuro: #2f5f2b;
-  --color-surco-claro: #e8f3e6;
-  --color-maiz: #f2b632;
-  --color-crema: #faf7f0;
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --color-bosque: #0b3a24;
+  --color-tierra: #0b3a24;
+  --color-surco: #1e6b3e;
+  --color-surco-oscuro: #0f4a2f;
+  --color-surco-claro: #e3f1e5;
+  --color-milpa: #46a05a;
+  --color-maiz: #f2b134;
+  --color-naranja: #e0651b;
+  --color-crema: #f3f6f1;
+  --color-tinta: #132119;
+  --color-linea: #dde6dc;
+  --font-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titulo: "Lexend", system-ui, sans-serif;
+  --shadow-tarjeta: 0 1px 2px rgb(10 40 20 / 0.05), 0 8px 24px rgb(10 40 20 / 0.07);
+  --shadow-tarjeta-alta: 0 2px 4px rgb(10 40 20 / 0.06), 0 18px 40px rgb(10 40 20 / 0.14);
 }
 
 body {
-  @apply bg-crema text-stone-900 antialiased;
+  @apply bg-crema text-tinta antialiased;
+  /* Puntitos muy tenues sobre todo el fondo */
+  background-image: radial-gradient(circle at 1px 1px, rgb(30 107 62 / 0.07) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
-/* Estilo común de campos de formulario (solo apariencia; no cambia su funcionamiento) */
 @layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Campos de formulario (solo apariencia; no cambia su funcionamiento) */
   input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
   select,
   textarea {
-    @apply border-stone-300 bg-white transition-colors placeholder:text-stone-400;
+    @apply border-linea bg-white transition placeholder:text-stone-400;
+    border-width: 1.5px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):hover,
+  select:hover,
+  textarea:hover {
+    border-color: #c4d4c6;
   }
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    @apply border-surco outline-none ring-2 ring-surco/30;
+    @apply border-milpa outline-none;
+    box-shadow: 0 0 0 4px rgb(70 160 90 / 0.18);
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-maiz);
+    outline-offset: 2px;
   }
   button:not(:disabled),
   [role="button"] {
     @apply cursor-pointer;
+  }
+}
+
+/* Botón principal con degradado verde */
+@utility boton-verde {
+  background-image: linear-gradient(135deg, #1e6b3e 0%, #2e8b4e 55%, #46a05a 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(30 107 62 / 0.28);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgb(30 107 62 / 0.34);
+    filter: brightness(1.05);
+  }
+}
+
+/* Botón naranja (llamadas a la acción) */
+@utility boton-naranja {
+  background-image: linear-gradient(135deg, #f2a63b 0%, #e0651b 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(224 101 27 / 0.32);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+}
+
+/* Paisaje del campo (public/img/campo.svg) con velo oscuro para que el texto se lea */
+@utility fondo-paisaje {
+  position: relative;
+  isolation: isolate;
+  background: #0b3a24 url(/img/campo.svg) center bottom / cover no-repeat;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(6 38 26 / 0.85) 0%, rgb(6 38 26 / 0.45) 55%, rgb(6 38 26 / 0.1) 100%);
+    pointer-events: none;
+  }
+}
+
+/* Texto con degradado dorado */
+@utility texto-dorado {
+  background: linear-gradient(90deg, #ffe08a, #f2b134 60%, #f59e4b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vidrio esmerilado */
+@utility vidrio {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.7);
+}
+
+/* Punto dorado que late */
+@keyframes pulso {
+  70% {
+    box-shadow: 0 0 0 10px rgb(242 177 52 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(242 177 52 / 0);
+  }
+}
+@utility punto-pulso {
+  animation: pulso 2s infinite;
+  box-shadow: 0 0 0 0 rgb(242 177 52 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

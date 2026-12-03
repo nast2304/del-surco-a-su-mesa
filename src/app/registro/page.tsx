@@ -44,7 +44,12 @@ export default function Registro() {
   }
 
   return (
-    <form action={registrar} className="mx-auto mt-4 max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-md ring-1 ring-stone-200 sm:p-8">
+    <>
+      {/* Fondo de página completa: paisaje del campo */}
+      <div aria-hidden className="fixed inset-0 -z-10">
+        <div className="fondo-paisaje h-full" />
+      </div>
+    <form action={registrar} className="mx-auto mt-6 max-w-md space-y-4 rounded-3xl border border-white/70 bg-white/92 p-6 shadow-[0_30px_80px_rgb(0_0_0/0.3)] backdrop-blur-xl sm:p-8">
       <div className="text-center">
         <h1 className="text-2xl font-bold text-tierra">Crear cuenta</h1>
         <p className="text-sm text-stone-500">¿Vendes tu cosecha o quieres comprar?</p>
@@ -56,7 +61,7 @@ export default function Registro() {
             key={r}
             type="button"
             onClick={() => setRol(r)}
-            className={`rounded-xl border-2 py-3 capitalize transition ${rol === r ? "border-surco bg-surco-claro font-semibold text-surco" : "border-stone-200 text-stone-600 hover:border-surco/50"}`}
+            className={`rounded-2xl border-2 py-3.5 font-extrabold capitalize transition ${rol === r ? "boton-verde border-transparent" : "border-linea bg-white text-stone-600 hover:border-milpa"}`}
           >
             {r === "productor" ? "🌽 " : "🛒 "}
             {r}
@@ -64,9 +69,9 @@ export default function Registro() {
         ))}
       </div>
 
-      <input name="nombre" required placeholder="Nombre" className="w-full rounded-lg border p-2.5" />
-      <input name="telefono" type="tel" placeholder="WhatsApp (opcional)" className="w-full rounded-lg border p-2.5" />
-      <select name="municipio_id" className="w-full rounded-lg border p-2.5" defaultValue="">
+      <input name="nombre" required placeholder="Nombre" className="min-h-12 w-full rounded-xl border px-3.5" />
+      <input name="telefono" type="tel" placeholder="WhatsApp (opcional)" className="min-h-12 w-full rounded-xl border px-3.5" />
+      <select name="municipio_id" className="min-h-12 w-full rounded-xl border px-3.5" defaultValue="">
         <option value="">Municipio…</option>
         {municipios.map((m) => (
           <option key={m.id} value={m.id}>
@@ -74,13 +79,14 @@ export default function Registro() {
           </option>
         ))}
       </select>
-      <input name="email" type="email" required placeholder="Correo" className="w-full rounded-lg border p-2.5" />
-      <input name="password" type="password" required minLength={6} placeholder="Contraseña (mín. 6)" className="w-full rounded-lg border p-2.5" />
+      <input name="email" type="email" required placeholder="Correo" className="min-h-12 w-full rounded-xl border px-3.5" />
+      <input name="password" type="password" required minLength={6} placeholder="Contraseña (mín. 6)" className="min-h-12 w-full rounded-xl border px-3.5" />
 
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      <button disabled={cargando} className="w-full rounded-lg bg-surco py-2.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro disabled:opacity-50">
+      <button disabled={cargando} className="boton-verde w-full rounded-xl py-3 font-extrabold disabled:opacity-50">
         {cargando ? "Creando…" : `Registrarme como ${rol}`}
       </button>
     </form>
+    </>
   );
 }

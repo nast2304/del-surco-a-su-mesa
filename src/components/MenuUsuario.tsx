@@ -39,9 +39,9 @@ export default function MenuUsuario({ nombre, rol, correo }: { nombre: string; r
         aria-haspopup="menu"
         aria-expanded={abierto}
         aria-label={`Menú de ${nombre}`}
-        className="flex items-center gap-2 rounded-full p-0.5 text-stone-500 hover:text-surco"
+        className="flex items-center gap-2 rounded-full p-0.5 font-bold text-[#b9d6c0] hover:text-white"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surco-claro font-semibold text-surco ring-1 ring-surco/30">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-maiz to-naranja font-bold text-white ring-2 ring-white/20">
           {primerNombre.charAt(0).toUpperCase() || "?"}
         </span>
         <span className="hidden md:inline">
@@ -53,7 +53,7 @@ export default function MenuUsuario({ nombre, rol, correo }: { nombre: string; r
       {abierto && (
         <div
           role="menu"
-          className="absolute right-0 z-20 mt-2 w-60 rounded-lg border border-stone-200 bg-white p-1 text-sm shadow-lg"
+          className="absolute right-0 z-20 mt-2 w-64 rounded-2xl border border-linea bg-white p-1.5 text-sm text-tinta shadow-tarjeta-alta"
         >
           <div className="border-b border-stone-100 px-3 py-2">
             <p className="truncate font-semibold text-stone-900">{nombre}</p>

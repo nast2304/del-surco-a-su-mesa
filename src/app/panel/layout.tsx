@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import PestanasPanel from "@/components/PestanasPanel";
+import BannerPagina from "@/components/BannerPagina";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const sesion = await obtenerSesion();
@@ -21,12 +22,11 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold text-tierra">Mi panel</h1>
-        <Link href="/solicitudes" className="rounded-full bg-maiz px-4 py-2 text-sm font-semibold text-tierra shadow-sm transition hover:brightness-105">
+      <BannerPagina titulo="Mi panel" subtitulo="Publica tu cosecha y administra tus productos.">
+        <Link href="/solicitudes" className="boton-naranja rounded-xl px-4 py-2.5 text-sm font-extrabold">
           Solicitudes pendientes: {pendientes ?? 0}
         </Link>
-      </div>
+      </BannerPagina>
       <PestanasPanel totalProductos={total ?? 0} />
       {children}
     </div>

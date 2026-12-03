@@ -39,7 +39,7 @@ export default async function FichaProducto({ params }: Props) {
     : null;
 
   return (
-    <article className="grid gap-8 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-stone-200 sm:p-6 md:grid-cols-2">
+    <article className="grid gap-8 rounded-3xl bg-white p-4 border border-linea shadow-tarjeta sm:p-6 md:grid-cols-2">
       {p.foto_url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={p.foto_url} alt={p.nombre} className="w-full rounded-2xl object-cover shadow-sm" />

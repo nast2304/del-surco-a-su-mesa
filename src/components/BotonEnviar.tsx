@@ -18,7 +18,7 @@ export default function BotonEnviar({
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className={`rounded-lg bg-surco py-2 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro disabled:cursor-wait disabled:opacity-60 ${className}`}
+      className={`boton-verde rounded-xl py-2.5 font-extrabold disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       {pending ? textoCargando : children}
     </button>

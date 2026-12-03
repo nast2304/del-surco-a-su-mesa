@@ -10,7 +10,7 @@ export default async function Encabezado() {
   const rol = perfil?.rol;
   const nombre = perfil?.nombre ?? "";
 
-  const enlace = "whitespace-nowrap rounded-lg px-2.5 py-1.5 font-medium text-stone-700 transition hover:bg-surco-claro hover:text-surco";
+  const enlace = "whitespace-nowrap rounded-xl px-3 py-2 font-bold text-[#e6f2e8] transition hover:bg-white/10 hover:text-white";
 
   const enlaces = (
     <>
@@ -31,14 +31,17 @@ export default async function Encabezado() {
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/90 text-sm shadow-sm backdrop-blur">
-      <div className="mx-auto max-w-5xl px-4">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[rgb(8_40_26/0.92)] text-sm text-white backdrop-blur-md backdrop-saturate-150">
+      <div className="mx-auto max-w-6xl px-4">
         {/* Renglón principal: nunca se divide; si no cabe, se recorta el nombre de la app */}
-        <div className="flex items-center gap-2 py-2 sm:gap-3">
-          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2 font-bold text-surco">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/iconos/logo-96.png" alt="" width={32} height={32} className="shrink-0 rounded-lg" />
-            <span className="truncate text-[15px] tracking-tight sm:text-lg sm:tracking-normal">Del surco a su mesa</span>
+        <div className="flex min-h-16 items-center gap-2 py-2 sm:gap-3">
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-titulo font-bold text-white">
+            {/* Brote: tallo blanco y hojas color barro */}
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden className="shrink-0 drop-shadow-[0_0_8px_rgb(242_177_52/0.55)]">
+              <path d="M14 26V12" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+              <path d="M14 14C14 7 9 4 3 4c0 7 5 10 11 10zM14 12c0-6 4-9 11-9 0 6-4 9-11 9z" fill="#f3a35c" />
+            </svg>
+            <span className="truncate text-base sm:text-[19px]">Del surco a su mesa</span>
           </Link>
 
           <nav aria-label="Principal" className="hidden items-center gap-1 sm:flex">
@@ -53,7 +56,7 @@ export default async function Encabezado() {
                 <Link href="/login" className={enlace}>
                   Entrar
                 </Link>
-                <Link href="/registro" className="whitespace-nowrap rounded-lg bg-surco px-2.5 py-1.5 font-semibold text-white shadow-sm transition hover:bg-surco-oscuro sm:px-3">
+                <Link href="/registro" className="boton-naranja whitespace-nowrap rounded-xl px-3 py-2 font-bold sm:px-4">
                   Registrarme
                 </Link>
               </>
