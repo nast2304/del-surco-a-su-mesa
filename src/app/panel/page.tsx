@@ -22,6 +22,7 @@ export default async function Panel() {
     .from("productos")
     .select("*")
     .eq("productor_id", sesion.user.id)
+    .order("activo", { ascending: false })
     .order("creado_en", { ascending: false });
 
   const { count: pendientes } = await supabase
@@ -62,11 +63,17 @@ export default async function Panel() {
     revalidatePath("/panel");
   }
 
-  async function darDeBaja(formData: FormData) {
+  // "Dar de baja" solo oculta el producto del catálogo (activo = false).
+  // No se borra para no perder las solicitudes que ya tiene.
+  async function cambiarPublicacion(formData: FormData) {
     "use server";
     const supabase = await crearClienteServidor();
-    await supabase.from("productos").delete().eq("id", String(formData.get("id")));
+    await supabase
+      .from("productos")
+      .update({ activo: formData.get("activo") === "true" })
+      .eq("id", String(formData.get("id")));
     revalidatePath("/panel");
+    revalidatePath("/catalogo");
   }
 
   return (
@@ -118,20 +125,30 @@ export default async function Panel() {
 
       <ul className="space-y-2">
         {(productos as Producto[] | null)?.map((p) => (
-          <li key={p.id} className="flex items-center gap-3 rounded-lg bg-white p-3 shadow">
-            <div className="flex-1">
-              <p className="font-semibold">{p.nombre}</p>
+          <li key={p.id} className={`flex items-center gap-3 rounded-lg p-3 shadow ${p.activo ? "bg-white" : "bg-stone-100 text-stone-500"}`}>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">
+                {p.nombre}
+                {!p.activo && <span className="ml-2 text-xs font-normal">(dado de baja, no aparece en el catálogo)</span>}
+              </p>
               <p className="text-sm text-stone-500">
                 ${p.precio} / {p.unidad} · {p.disponibilidad} disponibles
               </p>
               {p.es_prueba && <EtiquetaPrueba />}
             </div>
             {/* TODO Persona 1: página /panel/editar/[id] para editar precio, disponibilidad y foto */}
-            <form action={darDeBaja}>
+            <form action={cambiarPublicacion}>
               <input type="hidden" name="id" value={p.id} />
-              <BotonEnviar textoCargando="Quitando…" className="!bg-white px-3 !py-1 text-sm !text-red-600 ring-1 ring-red-300">
-                Dar de baja
-              </BotonEnviar>
+              <input type="hidden" name="activo" value={String(!p.activo)} />
+              {p.activo ? (
+                <BotonEnviar textoCargando="Quitando…" className="!bg-white px-3 !py-1 text-sm !text-red-600 ring-1 ring-red-300">
+                  Dar de baja
+                </BotonEnviar>
+              ) : (
+                <BotonEnviar textoCargando="Publicando…" className="px-3 !py-1 text-sm">
+                  Volver a publicar
+                </BotonEnviar>
+              )}
             </form>
           </li>
         ))}

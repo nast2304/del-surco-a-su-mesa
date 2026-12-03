@@ -65,7 +65,11 @@ export default async function FichaProducto({ params }: Props) {
           </a>
         )}
 
-        {sesion?.perfil?.rol === "comprador" ? (
+        {!p.activo ? (
+          <p className="rounded bg-stone-100 p-3 text-sm text-stone-600">
+            Este producto ya no está disponible.
+          </p>
+        ) : sesion?.perfil?.rol === "comprador" ? (
           <form action={solicitar} className="space-y-2 rounded-lg bg-white p-4 shadow">
             <h2 className="font-semibold">Hacer solicitud</h2>
             <input name="cantidad" type="number" min={1} max={p.disponibilidad} defaultValue={1} required className="w-full rounded border p-2" />
