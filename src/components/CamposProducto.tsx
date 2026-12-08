@@ -17,12 +17,13 @@ export default function CamposProducto({ producto }: { producto?: Producto }) {
     <>
       <label className={etiqueta + " sm:col-span-2"}>
         Nombre del producto
-        <input name="nombre" required defaultValue={producto?.nombre} placeholder="Ej. Jitomate saladet" className={campo} />
+        <input name="nombre" required minLength={2} maxLength={80} defaultValue={producto?.nombre} placeholder="Ej. Jitomate saladet" className={campo} />
       </label>
       <label className={etiqueta + " sm:col-span-2"}>
         Descripción
         <textarea
           name="descripcion"
+          maxLength={1000}
           defaultValue={producto?.descripcion ?? ""}
           placeholder="Ej. Cosecha de esta semana, sin químicos"
           className={campo}
@@ -36,6 +37,7 @@ export default function CamposProducto({ producto }: { producto?: Producto }) {
           inputMode="decimal"
           step="0.01"
           min={0}
+          max={100000}
           required
           defaultValue={producto?.precio}
           placeholder="Ej. 25"
@@ -59,6 +61,8 @@ export default function CamposProducto({ producto }: { producto?: Producto }) {
           type="number"
           inputMode="numeric"
           min={0}
+          max={100000}
+          step={1}
           required
           defaultValue={producto?.disponibilidad}
           placeholder="Ej. 80"
