@@ -18,38 +18,96 @@ export default async function Catalogo({ searchParams }: Props) {
     .select("*, municipios(nombre)")
     .eq("activo", true)
     .order("creado_en", { ascending: false });
-  if (q) consulta = consulta.ilike("nombre", `%${q}%`);
+  // % y _ son comodines de ilike: se escapan para buscar el texto tal cual
+  const busqueda = q.trim().slice(0, 60);
+  if (busqueda) consulta = consulta.ilike("nombre", `%${busqueda.replace(/[%_\\]/g, "\\$&")}%`);
   if (municipio) consulta = consulta.eq("municipio_id", Number(municipio));
   const { data: productos } = await consulta;
+
+  const municipioActual = (municipios as Municipio[] | null)?.find((m) => String(m.id) === municipio);
+  const hayFiltros = Boolean(busqueda || municipio);
+  const total = productos?.length ?? 0;
+  const resumen = [
+    total === 1 ? "1 producto" : `${total} productos`,
+    busqueda && `con «${busqueda}»`,
+    municipioActual && `en ${municipioActual.nombre}`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  // Enlace a un municipio conservando la búsqueda escrita
+  const enlaceMunicipio = (id?: number) => {
+    const params = new URLSearchParams();
+    if (busqueda) params.set("q", busqueda);
+    if (id) params.set("municipio", String(id));
+    const qs = params.toString();
+    return qs ? `/catalogo?${qs}` : "/catalogo";
+  };
 
   return (
     <div className="space-y-6">
       <BannerPagina titulo="Catálogo" subtitulo="Productos frescos de productores de la región." />
 
       {/* Formulario GET: los filtros viven en la URL (?q=...&municipio=...) */}
-      <form className="vidrio relative z-10 mx-2 -mt-12 grid gap-3 rounded-[22px] p-4 shadow-tarjeta-alta sm:mx-4 sm:grid-cols-[2fr_1fr_auto] sm:items-end">
+      <form className="vidrio relative z-10 mx-2 -mt-12 grid gap-3 rounded-[22px] p-4 shadow-tarjeta-alta sm:mx-4 sm:grid-cols-[1fr_auto] sm:items-end">
         <label className="flex flex-col gap-1 text-sm font-bold">
           ¿Qué buscas?
-          <input name="q" defaultValue={q} placeholder="🔎 Ej. jitomate, aguacate, maíz" className="min-h-12 w-full rounded-xl border px-3.5 text-base font-normal" />
+          <input name="q" type="search" maxLength={60} defaultValue={q} placeholder="🔎 Ej. jitomate, aguacate, maíz" className="min-h-12 w-full rounded-xl border px-3.5 text-base font-normal" />
         </label>
-        <label className="flex flex-col gap-1 text-sm font-bold">
-          Municipio
-        <select name="municipio" defaultValue={municipio} className="min-h-12 w-full rounded-xl border px-3 text-base font-normal">
-          <option value="">Todos los municipios</option>
-          {(municipios as Municipio[] | null)?.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.nombre}
-            </option>
-          ))}
-        </select>
-        </label>
+        {/* El municipio se elige con los botones de abajo; se conserva al buscar */}
+        {municipio && <input type="hidden" name="municipio" value={municipio} />}
         <button className="boton-verde min-h-12 rounded-xl px-6 font-extrabold">Buscar</button>
       </form>
 
-      {!productos?.length && (
-        <div className="rounded-[18px] border-[1.5px] border-dashed border-[#cbd9cd] bg-white/70 p-10 text-center text-stone-500">
-          <p className="text-4xl">🧺</p>
-          <p className="mt-2">No hay productos con esos filtros.</p>
+      {/* Municipios como filtro rápido */}
+      <nav aria-label="Filtrar por municipio" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {[{ id: undefined, nombre: "Todos" }, ...((municipios as Municipio[] | null) ?? [])].map((m) => {
+          const activo = m.id ? String(m.id) === municipio : !municipio;
+          return (
+            <Link
+              key={m.nombre}
+              href={enlaceMunicipio(m.id)}
+              aria-current={activo ? "page" : undefined}
+              className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-bold transition ${
+                activo
+                  ? "border-surco bg-surco text-white"
+                  : "border-linea bg-white text-stone-600 hover:border-milpa hover:text-surco"
+              }`}
+            >
+              {m.nombre}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p role="status" className="font-semibold text-stone-700">
+          {resumen}
+        </p>
+        {hayFiltros && (
+          <Link href="/catalogo" className="text-sm font-bold text-surco underline-offset-4 hover:underline">
+            Quitar filtros
+          </Link>
+        )}
+      </div>
+
+      {!total && (
+        <div className="rounded-[18px] border-[1.5px] border-dashed border-[#cbd9cd] bg-white/70 p-10 text-center text-stone-600">
+          <p className="text-4xl" aria-hidden>
+            🧺
+          </p>
+          <p className="mt-2 font-semibold">
+            {hayFiltros ? "No encontramos productos con esos filtros." : "Todavía no hay productos publicados."}
+          </p>
+          <p className="mt-1 text-sm">
+            {hayFiltros
+              ? "Prueba con otra palabra o con otro municipio."
+              : "Cuando un productor publique su cosecha, aparecerá aquí."}
+          </p>
+          {hayFiltros && (
+            <Link href="/catalogo" className="boton-verde mt-4 inline-block rounded-xl px-5 py-2.5 font-extrabold">
+              Ver todos los productos
+            </Link>
+          )}
         </div>
       )}
 
