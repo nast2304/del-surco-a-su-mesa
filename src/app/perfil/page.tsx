@@ -27,7 +27,7 @@ export default async function MiPerfil({ searchParams }: Props) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) redirect("/login");
 
-    const nombre = String(formData.get("nombre") ?? "").trim();
+    const nombre = String(formData.get("nombre") ?? "").trim().slice(0, 80);
     const telefono = String(formData.get("telefono") ?? "").replace(/\D/g, "");
     const municipio = String(formData.get("municipio_id") ?? "");
     if (nombre.length < 2) redirect("/perfil?error=nombre");
@@ -101,7 +101,7 @@ export default async function MiPerfil({ searchParams }: Props) {
 
         <label className={etiqueta}>
           Nombre completo
-          <input name="nombre" required minLength={2} defaultValue={perfil.nombre} className={campo} />
+          <input name="nombre" required minLength={2} maxLength={80} defaultValue={perfil.nombre} className={campo} />
         </label>
 
         <label className={etiqueta}>

@@ -25,18 +25,22 @@ create table perfiles (
 
 -- Crea el perfil automáticamente al registrarse.
 -- El formulario de registro manda nombre, rol, telefono y municipio_id en options.data
-create function public.crear_perfil()
+-- Limpia los datos: nombre de 2 a 80 letras, teléfono solo si son 10 dígitos
+create or replace function public.crear_perfil()
 returns trigger
 language plpgsql
 security definer set search_path = public
 as $$
+declare
+  nombre_limpio text := left(trim(coalesce(new.raw_user_meta_data ->> 'nombre', '')), 80);
+  telefono_limpio text := regexp_replace(coalesce(new.raw_user_meta_data ->> 'telefono', ''), '\D', '', 'g');
 begin
   insert into public.perfiles (id, nombre, rol, telefono, municipio_id)
   values (
     new.id,
-    coalesce(new.raw_user_meta_data ->> 'nombre', 'Sin nombre'),
+    case when char_length(nombre_limpio) >= 2 then nombre_limpio else 'Sin nombre' end,
     coalesce((new.raw_user_meta_data ->> 'rol')::rol_usuario, 'comprador'),
-    new.raw_user_meta_data ->> 'telefono',
+    case when telefono_limpio ~ '^[0-9]{10}$' then telefono_limpio else null end,
     nullif(new.raw_user_meta_data ->> 'municipio_id', '')::int
   );
   return new;
@@ -127,8 +131,18 @@ alter table solicitudes enable row level security;
 -- Municipios: lectura pública
 create policy "municipios lectura" on municipios for select using (true);
 
--- Perfiles: lectura pública (nombre/teléfono del productor en el catálogo), edición solo propia
-create policy "perfiles lectura" on perfiles for select using (true);
+-- Perfiles: cada quien ve el suyo; los productores son públicos (nombre/WhatsApp en el catálogo);
+-- los datos de un comprador solo los ve el productor al que le hizo una solicitud. Edición solo propia
+create policy "perfiles lectura" on perfiles for select
+  using (
+    auth.uid() = id
+    or rol = 'productor'
+    or exists (
+      select 1 from solicitudes s
+      where (s.comprador_id = perfiles.id and s.productor_id = auth.uid())
+         or (s.productor_id = perfiles.id and s.comprador_id = auth.uid())
+    )
+  );
 create policy "perfiles editar propio" on perfiles for update using (auth.uid() = id);
 
 -- Productos: cualquiera ve los activos; el productor ve y administra los suyos;
@@ -162,7 +176,9 @@ create policy "solicitudes estado" on solicitudes for update using (auth.uid() =
 -- =============================================================
 -- Storage: fotos de productos
 -- =============================================================
-insert into storage.buckets (id, name, public) values ('fotos-productos', 'fotos-productos', true)
+-- Solo imágenes JPG, PNG o WebP de hasta 5 MB
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fotos-productos', 'fotos-productos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
 
 create policy "fotos lectura" on storage.objects for select
@@ -172,3 +188,18 @@ create policy "fotos subir" on storage.objects for insert
   with check (bucket_id = 'fotos-productos' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "fotos borrar" on storage.objects for delete
   using (bucket_id = 'fotos-productos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- =============================================================
+-- Límites de texto y números (evitan abusos)
+-- =============================================================
+alter table perfiles
+  add constraint perfiles_nombre_largo check (char_length(nombre) between 2 and 80),
+  add constraint perfiles_telefono_formato check (telefono is null or telefono ~ '^[0-9]{10}$');
+alter table productos
+  add constraint productos_nombre_largo check (char_length(nombre) between 2 and 80),
+  add constraint productos_descripcion_largo check (descripcion is null or char_length(descripcion) <= 1000),
+  add constraint productos_precio_maximo check (precio <= 100000),
+  add constraint productos_disponibilidad_maxima check (disponibilidad <= 100000);
+alter table solicitudes
+  add constraint solicitudes_mensaje_largo check (mensaje is null or char_length(mensaje) <= 500),
+  add constraint solicitudes_cantidad_maxima check (cantidad <= 100000);

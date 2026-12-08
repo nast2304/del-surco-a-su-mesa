@@ -31,7 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Encabezado />
         <main className="mx-auto max-w-6xl px-4 pt-6 pb-16">{children}</main>
         <footer className="pb-10 text-center text-sm text-stone-500">
-          Proyecto para el Hackathon Alquicolibrí · Reto &quot;Del campo al mercado&quot;
+          Proyecto para el Hackathon Alquicolibrí · Reto &quot;Del campo al mercado&quot; ·{" "}
+          <a href="/privacidad" className="underline hover:text-surco">
+            Aviso de privacidad
+          </a>
         </footer>
         <RegistrarServiceWorker />
       </body>
