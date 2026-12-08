@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { crearClienteNavegador } from "@/lib/supabase/client";
 import type { Municipio, Rol } from "@/lib/types";
 
@@ -69,7 +70,7 @@ export default function Registro() {
         ))}
       </div>
 
-      <input name="nombre" required placeholder="Nombre" className="min-h-12 w-full rounded-xl border px-3.5" />
+      <input name="nombre" required minLength={2} maxLength={80} placeholder="Nombre" className="min-h-12 w-full rounded-xl border px-3.5" />
       <input name="telefono" type="tel" placeholder="WhatsApp (opcional)" className="min-h-12 w-full rounded-xl border px-3.5" />
       <select name="municipio_id" className="min-h-12 w-full rounded-xl border px-3.5" defaultValue="">
         <option value="">Municipio…</option>
@@ -81,6 +82,17 @@ export default function Registro() {
       </select>
       <input name="email" type="email" required placeholder="Correo" className="min-h-12 w-full rounded-xl border px-3.5" />
       <input name="password" type="password" required minLength={6} placeholder="Contraseña (mín. 6)" className="min-h-12 w-full rounded-xl border px-3.5" />
+
+      <label className="flex items-start gap-2 text-sm text-stone-600">
+        <input name="acepto" type="checkbox" required className="mt-1 h-4 w-4 accent-[#2c7d38]" />
+        <span>
+          Leí y acepto el{" "}
+          <Link href="/privacidad" target="_blank" className="font-semibold text-surco underline">
+            Aviso de privacidad
+          </Link>
+          . Mis datos solo se usan para publicar productos y contactar entre productor y comprador.
+        </span>
+      </label>
 
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <button disabled={cargando} className="boton-verde w-full rounded-xl py-3 font-extrabold disabled:opacity-50">

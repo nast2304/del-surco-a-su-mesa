@@ -4,10 +4,11 @@ import { crearClienteServidor, obtenerSesion } from "@/lib/supabase/server";
 import EtiquetaPrueba from "@/components/EtiquetaPrueba";
 import BotonEnviar from "@/components/BotonEnviar";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string }> };
 
-export default async function FichaProducto({ params }: Props) {
+export default async function FichaProducto({ params, searchParams }: Props) {
   const { id } = await params;
+  const { error } = await searchParams;
   const supabase = await crearClienteServidor();
   const sesion = await obtenerSesion();
 
@@ -23,12 +24,24 @@ export default async function FichaProducto({ params }: Props) {
     const supabase = await crearClienteServidor();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) redirect("/login");
+
+    // Validación en el servidor (el navegador se puede saltar): cantidad entera entre 1 y lo disponible
+    const { data: actual } = await supabase
+      .from("productos")
+      .select("activo, disponibilidad")
+      .eq("id", id)
+      .single();
+    const cantidad = Number(formData.get("cantidad"));
+    if (!actual?.activo || !Number.isInteger(cantidad) || cantidad < 1 || cantidad > actual.disponibilidad) {
+      redirect(`/producto/${id}?error=cantidad`);
+    }
+
     await supabase.from("solicitudes").insert({
       producto_id: id,
       comprador_id: user.id,
       productor_id: p.productor_id,
-      cantidad: Number(formData.get("cantidad")),
-      mensaje: String(formData.get("mensaje") ?? ""),
+      cantidad,
+      mensaje: String(formData.get("mensaje") ?? "").trim().slice(0, 500),
     });
     redirect("/solicitudes");
   }
@@ -73,8 +86,13 @@ export default async function FichaProducto({ params }: Props) {
         ) : sesion?.perfil?.rol === "comprador" ? (
           <form action={solicitar} className="space-y-3 rounded-2xl bg-surco-claro/60 p-4 ring-1 ring-surco/20">
             <h2 className="font-semibold text-surco">🧺 Hacer solicitud</h2>
-            <input name="cantidad" type="number" min={1} max={p.disponibilidad} defaultValue={1} required className="w-full rounded-lg border p-2.5" />
-            <textarea name="mensaje" placeholder="Mensaje para el productor (opcional)" className="w-full rounded-lg border p-2.5" />
+            {error === "cantidad" && (
+              <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                Pide una cantidad entre 1 y {p.disponibilidad}.
+              </p>
+            )}
+            <input name="cantidad" type="number" min={1} max={p.disponibilidad} step={1} defaultValue={1} required className="w-full rounded-lg border p-2.5" />
+            <textarea name="mensaje" maxLength={500} placeholder="Mensaje para el productor (opcional)" className="w-full rounded-lg border p-2.5" />
             <BotonEnviar textoCargando="Enviando…" className="w-full">
               Enviar solicitud
             </BotonEnviar>
